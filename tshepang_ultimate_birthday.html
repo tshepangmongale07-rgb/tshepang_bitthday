@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Birthday Surprise 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', monospace;
+    background: black;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Loading Screen */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    letter-spacing: 3px;
+    animation: fadeOut 3s forwards;
+    animation-delay: 3s;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* Main Content */
+#main {
+    display: none;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    padding-top: 60px;
+}
+
+h1 {
+    font-size: 38px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 25px pink; }
+}
+
+.message {
+    margin: 20px auto;
+    max-width: 85%;
+    font-size: 20px;
+    min-height: 60px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4b7d;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+}
+
+.heart {
+    position: absolute;
+    color: white;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+#countdown {
+    font-size: 22px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+    Loading Something Magical For Tshepang... 💖
+</div>
+
+<div id="main">
+
+    <h1>🎉 Happy Birthday Tshepang 🎉</h1>
+
+    <div id="countdown"></div>
+
+    <div class="message" id="typing"></div>
+
+    <button onclick="reveal()">Open Your Surprise 💌</button>
+
+    <div id="surprise" style="display:none;" class="message">
+        💖 You are my best friend.<br>
+        💖 My safe place.<br>
+        💖 My favorite notification.<br><br>
+        Distance only makes our friendship stronger.<br><br>
+        — From your best friend, Tshepang 💕
+    </div>
+
+    <br>
+
+    <button onclick="unlockSecret()">Unlock Secret Message 🔐</button>
+
+    <div id="secretBox" style="display:none;">
+        <input type="password" id="password" placeholder="Enter secret word">
+        <br><br>
+        <button onclick="checkPassword()">Unlock</button>
+    </div>
+
+    <div id="secretMessage" style="display:none;" class="message">
+        🌹 No matter where life takes us…<br>
+        I’ll always choose our friendship.<br>
+        You are rare. Never forget that. 💖
+    </div>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid" type="audio/midi">
+</audio>
+
+<script>
+
+/* Show main after loading */
+setTimeout(function(){
+    document.getElementById("main").style.display = "block";
+}, 3000);
+
+/* Typing effect */
+const text = "My best friend. My favorite human. Today is all about YOU. 💕";
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+setTimeout(typeWriter, 3200);
+
+/* Reveal */
+function reveal() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+/* Secret unlock */
+function unlockSecret() {
+    document.getElementById("secretBox").style.display = "block";
+}
+
+function checkPassword() {
+    const pass = document.getElementById("password").value.toLowerCase();
+    if(pass === "bestfriend") {
+        document.getElementById("secretMessage").style.display = "block";
+    } else {
+        alert("Wrong secret word 👀 Try again.");
+    }
+}
+
+/* Countdown to 25 February 2026 Midnight */
+var birthday = new Date("February 25, 2026 00:00:00").getTime();
+
+var x = setInterval(function() {
+
+    var now = new Date().getTime();
+    var distance = birthday - now;
+
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+    "Countdown to 25 Feb 2026: " + days + "d "
+    + hours + "h "
+    + minutes + "m "
+    + seconds + "s ";
+
+    if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML =
+        "🎂 It's Her Birthday Now! 🎂";
+    }
+
+}, 1000);
+
+/* Floating hearts */
+setInterval(function() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 5000);
+}, 300);
+
+</script>
+
+</body>
+</html>
